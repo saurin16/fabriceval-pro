@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "fabriceval"
+version = "1.0.0"
+description = "Evaluation and benchmarking suite for Microsoft Fabric Data Agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Royal Cyber", email = "data.ai@royalcyber.com"}]
+keywords = ["microsoft-fabric", "data-agent", "evaluation", "llm", "benchmarking"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "openai>=1.30.0",
+    "azure-identity>=1.16.0",
+    "azure-ai-evaluation>=0.4.0",
+    "pyspark>=3.5.0",
+    "pyodbc>=5.0.0",
+    "sqlalchemy>=2.0.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.4.0",
+    "sentence-transformers>=3.0.0",
+    "python-dotenv>=1.0.0",
+    "delta-spark>=3.0.0",
+    "tqdm>=4.66.0",
+    "tabulate>=0.9.0",
+    "semantic-link>=0.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "pytest-asyncio>=0.23.0",
+    "black>=24.0.0",
+    "ruff>=0.4.0",
+    "mypy>=1.9.0",
+    "ipykernel>=6.29.0",
+    "nbformat>=5.10.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/royal-cyber/fabriceval-pro"
+Documentation = "https://github.com/royal-cyber/fabriceval-pro#readme"
+Issues = "https://github.com/royal-cyber/fabriceval-pro/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fabriceval*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: marks tests that require a live Fabric/Spark connection",
+    "slow: marks tests that take more than 10 seconds",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
